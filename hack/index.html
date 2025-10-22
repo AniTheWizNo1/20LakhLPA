@@ -1,130 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Home Control</title>
-    <br>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0;
-    align-content: center;
-}
-
-.container {
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.device {
-    flex-basis: 48%; /* Adjust according to your preference */
-    background-color: blueviolet;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.device img {
-    width: 100px;
-    margin-bottom: 10px;
-}
-
-.device button {
-    background-color: #3498db;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.device button:hover {
-    background-color: #2980b9;
-}
-
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City Eats Food Court</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-    <div class="container">
-        <h1>Smart Home Control</h1>
-        <div class="device" id="fan">
-            <img src="C:\Users\KIIT\Desktop\hack\image\fan_icon.jpg" alt="Fan Icon" >
-            <br><br>
-            <button onclick="toggleDevice('fan')">Toggle</button>
+    <header class="top-bar">
+        <div class="brand">
+            <span class="brand__logo" aria-hidden="true">🍽️</span>
+            <div>
+                <h1 class="brand__title">City Eats Food Court</h1>
+                <p class="brand__tagline">Street flavors, curated for the city hustle.</p>
+            </div>
         </div>
-        <div class="device" id="lights">
-            <img src="C:\Users\KIIT\Desktop\hack\image\bulb_icon.jpg" alt="Lights Icon">
-            <button onclick="toggleDevice('lights')">Toggle</button>
+        <div class="top-bar__actions">
+            <div class="top-bar__hours">
+                <span class="label">Open Today</span>
+                <span class="value" aria-label="Operating hours">10:00 AM &ndash; 11:00 PM</span>
+            </div>
+            <button class="btn btn--primary" data-scroll="order">Order Now</button>
         </div>
-        <div class="device" id="led">
-            <img src="C:\Users\KIIT\Desktop\hack\image\hack.png" alt="LED Icon">
-            <br><input type="color" id="color-picker" value="#ff0000"><br>
-            <button onclick="toggleDevice('led')">Toggle</button>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__content">
+                <h2 id="hero-title">All your favourite stalls in one vibrant hub.</h2>
+                <p>
+                    From sizzling Asian bites to authentic Mediterranean wraps, our chefs craft
+                    each dish fresh to order. Skip the queues and place a digital order with live
+                    updates on prep time and stall availability.
+                </p>
+                <div class="hero__cta">
+                    <button class="btn btn--accent" data-scroll="stalls">Explore Stalls</button>
+                    <button class="btn btn--ghost" data-scroll="menu">View Menu</button>
+                </div>
+                <ul class="hero__stats" aria-label="Daily highlights">
+                    <li><strong>14</strong> curated stalls</li>
+                    <li><strong>28</strong> chef specials today</li>
+                    <li><strong>7</strong> minute average prep time</li>
+                </ul>
+            </div>
+            <div class="hero__card" role="complementary" aria-label="Popular combo">
+                <h3>Popular Combo</h3>
+                <p class="hero__card-subtitle">Bao Brothers + Sunburn Coffee</p>
+                <ul>
+                    <li>Char siu bao (3 pcs)</li>
+                    <li>Cold brew with citrus foam</li>
+                    <li>Sweet chilli edamame</li>
+                </ul>
+                <p class="hero__price">₹349</p>
+                <button class="btn btn--primary" data-add-combo="combo-bao">Add to order</button>
+            </div>
+        </section>
+
+        <section class="highlights" aria-label="Food court perks">
+            <article class="highlight-card">
+                <span class="highlight-card__icon" aria-hidden="true">⚡</span>
+                <h3>Express Pick-up</h3>
+                <p>Real-time order tracking with smart notifications once your dish is plated.</p>
+            </article>
+            <article class="highlight-card">
+                <span class="highlight-card__icon" aria-hidden="true">🥗</span>
+                <h3>Fresh &amp; Local</h3>
+                <p>Every stall sources seasonal produce daily from partner farms around the city.</p>
+            </article>
+            <article class="highlight-card">
+                <span class="highlight-card__icon" aria-hidden="true">🎟️</span>
+                <h3>Rewards &amp; Deals</h3>
+                <p>Earn loyalty bites for every order and unlock exclusive weekend tasting menus.</p>
+            </article>
+        </section>
+
+        <section id="stalls" class="stalls" aria-labelledby="stalls-title">
+            <div class="section-heading">
+                <h2 id="stalls-title">Discover the stalls</h2>
+                <p>Handpicked kitchens, each with a signature story and flavour profile.</p>
+            </div>
+            <div class="stall-grid" role="list" id="stall-list"></div>
+        </section>
+
+        <section id="menu" class="menu" aria-labelledby="menu-title">
+            <div class="section-heading">
+                <h2 id="menu-title">Today’s rotating menu</h2>
+                <p>Select a category to find your next craving.</p>
+            </div>
+            <div class="menu__filters" role="toolbar" aria-label="Filter menu by category">
+                <button class="filter-btn is-active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="signature">Signature</button>
+                <button class="filter-btn" data-filter="plant">Plant-Based</button>
+                <button class="filter-btn" data-filter="comfort">Comfort</button>
+                <button class="filter-btn" data-filter="dessert">Desserts</button>
+                <button class="filter-btn" data-filter="beverage">Beverages</button>
+            </div>
+            <div class="menu-grid" id="menu-grid" role="list"></div>
+        </section>
+
+        <section class="deals" aria-label="Limited time offers">
+            <h2>Limited time drops</h2>
+            <div class="deal-grid">
+                <article class="deal-card">
+                    <h3>Midnight Noodle Rush</h3>
+                    <p>Half off on all wok-tossed bowls after 9 PM.</p>
+                    <span class="deal-card__tag">Tonight only</span>
+                </article>
+                <article class="deal-card">
+                    <h3>Breakfast Club</h3>
+                    <p>Grab a pastry and specialty brew for ₹199 before 11 AM.</p>
+                    <span class="deal-card__tag">Early bird</span>
+                </article>
+                <article class="deal-card">
+                    <h3>Sweet Tooth Sundays</h3>
+                    <p>Buy 2 gelatos, get the third free from Dolce Swirl.</p>
+                    <span class="deal-card__tag">Weekend</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="order" class="order" aria-labelledby="order-title">
+            <div class="section-heading">
+                <h2 id="order-title">Your order</h2>
+                <p>Review selections and choose a pickup window that works for you.</p>
+            </div>
+            <div class="order__layout">
+                <div class="order__cart" aria-live="polite">
+                    <ul class="cart-list" id="cart-list"></ul>
+                    <div class="cart-empty" id="cart-empty">Add dishes to begin your order.</div>
+                </div>
+                <aside class="order__summary">
+                    <dl>
+                        <div class="summary-row">
+                            <dt>Subtotal</dt>
+                            <dd id="summary-subtotal">₹0.00</dd>
+                        </div>
+                        <div class="summary-row">
+                            <dt>Service fee</dt>
+                            <dd id="summary-fee">₹0.00</dd>
+                        </div>
+                        <div class="summary-row summary-row--total">
+                            <dt>Total</dt>
+                            <dd id="summary-total">₹0.00</dd>
+                        </div>
+                    </dl>
+                    <label class="order__pickup">
+                        <span class="order__pickup-label">Pickup slot</span>
+                        <select id="pickup-select" aria-label="Choose pickup time">
+                            <option value="15">In 15 minutes</option>
+                            <option value="30">In 30 minutes</option>
+                            <option value="45">In 45 minutes</option>
+                            <option value="60">In 1 hour</option>
+                        </select>
+                    </label>
+                    <button class="btn btn--primary btn--full" id="place-order">Place Order</button>
+                    <p class="order__note">You will receive a text when your order is ready at the designated stall.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="events" aria-label="Events at the food court">
+            <div class="section-heading">
+                <h2>Live at the court</h2>
+                <p>Experience more than food &mdash; live sessions and chef pop-ups every week.</p>
+            </div>
+            <div class="event-grid">
+                <article class="event-card">
+                    <h3>Chef’s Counter: Ramen Lab</h3>
+                    <p>Watch Chef Aiko craft broths from scratch and learn the art of perfect ramen.</p>
+                    <time datetime="2024-05-18T18:30">Sat, 18 May &bull; 6:30 PM</time>
+                </article>
+                <article class="event-card">
+                    <h3>Sunset Vinyl Sessions</h3>
+                    <p>Chill lofi beats and seasonal mocktails on the terrace.</p>
+                    <time datetime="2024-05-19T17:00">Sun, 19 May &bull; 5:00 PM</time>
+                </article>
+                <article class="event-card">
+                    <h3>Zero-Waste Workshop</h3>
+                    <p>Learn how our partners reduce kitchen waste and how you can too.</p>
+                    <time datetime="2024-05-21T16:00">Tue, 21 May &bull; 4:00 PM</time>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <h2 class="footer__title">Visit us</h2>
+            <p>
+                City Eats Food Court, Level 3, Aurora Mall<br />
+                Phase 5, Sector 78, Mohali, Punjab
+            </p>
         </div>
-        <div class="device" id="ac">
-            <img src="C:\Users\KIIT\Desktop\hack\image\air_icon.jpg" alt="AC Icon">
-            <button onclick="toggleDevice('ac')">Toggle</button>
+        <div>
+            <h2 class="footer__title">Need help?</h2>
+            <p>Email concierge@cityeats.in or call +91 90276 44552</p>
+            <p class="footer__hours">Customer desk open 9 AM &ndash; 10 PM</p>
         </div>
-    </div>
-    <script src="script.js"></script>
-    <script>
-        // Define API URL
-const apiUrl = 'https://kodessphere-api.vercel.app';
+        <p class="footer__fineprint">© 2024 City Eats Collective. Crafted with love for foodies.</p>
+    </footer>
 
-// Function to toggle device state
-async function toggleDevice(deviceType) {
-    try {
-        // Send POST request to toggle device state
-        const response = await fetch(`${apiUrl}/${deviceType}/On`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                // Add any authentication headers if required
-            },
-            body: JSON.stringify({}),
-        });
-
-        // Check if the request was successful
-        if (!response.ok) {
-            throw new Error('Failed to toggle device');
-        }
-
-        // Get the device element by ID
-        const deviceElement = document.getElementById(deviceType);
-        
-        // Update the button text based on the response status
-        const button = deviceElement.querySelector('button');
-        button.textContent = response.status === 200 ? 'On' : 'Off';
-        
-        // Change the background color of the device container based on the response status
-        deviceElement.style.backgroundColor = response.status === 200 ? '#00ff00' : '#ff0000';
-    } catch (error) {
-        // Handle errors
-        console.error(error);
-        alert('Error toggling device');
-    }
-}
-
-    </script>
+    <script src="javascript/script.js" defer></script>
 </body>
 </html>
